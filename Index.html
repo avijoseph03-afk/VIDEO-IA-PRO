@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIDEO AI PRO</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f8ff;
+ color:#172b4d;
+}
+header{
+ background:white;
+ padding:18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 12px #dce6f5;
+}
+.logo{font-size:21px;font-weight:bold;color:#1769df}
+.pro{
+ background:#e8f1ff;color:#1769df;
+ padding:7px 12px;border-radius:20px
+}
+main{max-width:650px;margin:25px auto;padding:16px}
+.hero{text-align:center;margin-bottom:25px}
+.hero h1{font-size:30px;color:#1769df}
+.hero p{color:#64748b;line-height:1.5}
+.panel{
+ background:white;padding:20px;border-radius:18px;
+ box-shadow:0 5px 25px #dce6f5;
+ margin-bottom:20px;
+}
+label{
+ display:block;font-weight:bold;margin:17px 0 9px
+}
+textarea,select,input{
+ width:100%;padding:14px;
+ border:1px solid #cbd5e1;
+ border-radius:10px;font-size:15px;background:white;
+}
+textarea{height:120px;resize:vertical}
+button{
+ width:100%;padding:15px;border:0;border-radius:11px;
+ background:#1769df;color:white;font-size:16px;
+ font-weight:bold;margin-top:15px;cursor:pointer
+}
+button:active{background:#0e4fae}
+.secondary{background:#e8f1ff;color:#1769df}
+#message,#paymentMessage{
+ margin-top:15px;line-height:1.5;color:#1769df
+}
+.video-area{
+ background:#101827;border-radius:14px;
+ overflow:hidden;margin-top:15px;
+ display:flex;justify-content:center;align-items:center;
+ min-height:180px;padding:8px;
+}
+video{
+ display:block;
+ width:100%;
+ max-height:450px;
+ object-fit:contain;
+ background:#101827;
+}
+.video-area.vertical video{
+ aspect-ratio:9/16;
+ max-width:270px;
+}
+.video-area.horizontal video{aspect-ratio:16/9}
+.video-area.square video{aspect-ratio:1/1}
+.hint{font-size:13px;color:#64748b;line-height:1.5}
+.plan{
+ border:1px solid #dce6f5;
+ padding:15px;border-radius:13px;margin-top:12px
+}
+.price{font-size:25px;font-weight:bold;color:#1769df}
+.payment-number{
+ background:#f1f6ff;padding:13px;
+ border-radius:9px;font-size:20px;
+ font-weight:bold;text-align:center;margin-top:10px
+}
+footer{
+ text-align:center;color:#718096;
+ padding:25px;font-size:13px
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">VIDEO AI PRO</div>
+ <div class="pro">✨ PRO</div>
+</header>
+
+<main>
+
+<section class="hero">
+ <h1>Imagine. Décris. Génère.</h1>
+ <p>Transforme tes idées en projets vidéo grâce à l'intelligence artificielle.</p>
+</section>
+
+<section class="panel">
+ <h2>🎬 Créer une vidéo</h2>
+
+ <label for="description">Décris ta vidéo</label>
+ <textarea id="description"
+ placeholder="Exemple : crée une publicité pour une marque de chaussures..."></textarea>
+
+ <label for="type">Type de vidéo</label>
+ <select id="type">
+  <option>Publicité</option>
+  <option>Cinéma</option>
+  <option>Animation</option>
+  <option>Sport</option>
+  <option>Clip musical</option>
+  <option>TikTok / Réseaux sociaux</option>
+ </select>
+
+ <label for="format">Format de vidéo</label>
+ <select id="format" onchange="changerFormat()">
+  <option value="vertical">9:16 - Téléphone</option>
+  <option value="horizontal">16:9 - YouTube</option>
+  <option value="square">1:1 - Carré</option>
+ </select>
+
+ <button onclick="generer()">✨ Préparer mon projet</button>
+ <div id="message"></div>
+</section>
+
+<section class="panel">
+ <h2>📱 Prévisualiser une vidéo</h2>
+
+ <label for="videoFile">Choisir une vidéo sur mon téléphone</label>
+ <input type="file" id="videoFile"
+ accept="video/*" onchange="chargerVideo()">
+
+ <p class="hint">
+ Sélectionne une vidéo enregistrée sur ton appareil pour la regarder ici.
+ </p>
+
+ <div class="video-area vertical" id="videoArea">
+  <video id="videoPlayer" controls playsinline>
+   Ton navigateur ne prend pas en charge la lecture vidéo.
+  </video>
+ </div>
+
+ <button class="secondary" onclick="pleinEcran()">
+ ⛶ Agrandir la vidéo
+ </button>
+
+ <div id="videoMessage" class="hint"></div>
+</section>
+
+<section class="panel">
+ <h2>💎 Nos abonnements</h2>
+
+ <div class="plan">
+  <h3>✨ PRO</h3>
+  <div class="price">5 000 FCFA / mois</div>
+  <p>Accès aux fonctionnalités de création Pro.</p>
+  <button onclick="choisirPlan('PRO',5000)">
+  Choisir PRO
+  </button>
+ </div>
+
+ <div class="plan">
+  <h3>👑 PREMIUM</h3>
+  <div class="price">10 000 FCFA / mois</div>
+  <p>Accès aux fonctionnalités Premium.</p>
+  <button onclick="choisirPlan('PREMIUM',10000)">
+  Choisir PREMIUM
+  </button>
+ </div>
+</section>
+
+<section class="panel" id="paymentPanel">
+ <h2>💳 Paiement de l'abonnement</h2>
+
+ <p id="selectedPlan">
+ Choisis d'abord ton abonnement.
+ </p>
+
+ <label for="paymentMethod">Moyen de paiement</label>
+ <select id="paymentMethod" onchange="afficherNumero()">
+  <option value="wave">Wave Business</option>
+  <option value="moov">Moov Money</option>
+  <option value="orange">Orange Money</option>
+ </select>
+
+ <div id="numberArea" class="payment-number">
+  01 05 48 90 19
+ </div>
+
+ <button class="secondary" onclick="copierNumero()">
+ 📋 Copier le numéro
+ </button>
+
+ <p class="hint">
+ Effectue le paiement auprès du numéro indiqué.
+ Conserve la référence de ta transaction.
+ </p>
+
+ <label for="transaction">Référence de transaction</label>
+ <input id="transaction"
+ type="text"
+ placeholder="Entre la référence du paiement">
+
+ <label for="customerName">Nom du client</label>
+ <input id="customerName"
+ type="text"
+ placeholder="Ton nom">
+
+ <button onclick="envoyerDemande()">
+ Envoyer ma demande d'activation
+ </button>
+
+ <div id="paymentMessage"></div>
+
+ <p class="hint">
+ L'abonnement est activé uniquement après vérification
+ du paiement par l'administrateur.
+ </p>
+</section>
+
+</main>
+
+<footer>
+ VIDEO AI PRO © 2026 - Création vidéo intelligente
+</footer>
+
+<script>
+
+let planChoisi = "";
+let prixChoisi = 0;
+
+function generer(){
+ const description =
+ document.getElementById("description").value.trim();
+
+ const type = document.getElementById("type").value;
+ const format = document.getElementById("format").value;
+
+ const message = document.getElementById("message");
+
+ if(!description){
+  message.textContent =
+  "Écris d'abord une description de ta vidéo.";
+  return;
+ }
+
+ message.textContent =
+ "Ton projet " + type + " au format " + format +
+ " est préparé. Le moteur IA devra être connecté au serveur pour créer la vidéo.";
+}
+
+function chargerVideo(){
+ const fichier =
+ document.getElementById("videoFile").files[0];
+
+ const lecteur =
+ document.getElementById("videoPlayer");
+
+ const message =
+ document.getElementById("videoMessage");
+
+ if(!fichier) return;
+
+ if(!fichier.type.startsWith("video/")){
+  message.textContent = "Choisis un fichier vidéo valide.";
+  return;
+ }
+
+ if(lecteur.dataset.url){
+  URL.revokeObjectURL(lecteur.dataset.url);
+ }
+
+ const url = URL.createObjectURL(fichier);
+
+ lecteur.src = url;
+ lecteur.dataset.url = url;
+ lecteur.load();
+
+ message.textContent =
+ "Vidéo chargée : " + fichier.name;
+}
+
+function changerFormat(){
+ const format =
+ document.getElementById("format").value;
+
+ const zone =
+ document.getElementById("videoArea");
+
+ zone.className = "video-area " + format;
+}
+
+function pleinEcran(){
+ const lecteur =
+ document.getElementById("videoPlayer");
+
+ if(lecteur.requestFullscreen){
+  lecteur.requestFullscreen();
+ }else if(lecteur.webkitEnterFullscreen){
+  lecteur.webkitEnterFullscreen();
+ }
+}
+
+function choisirPlan(plan,prix){
+ planChoisi = plan;
+ prixChoisi = prix;
+
+ document.getElementById("selectedPlan").textContent =
+ "Abonnement sélectionné : " + plan +
+ " - " + prix.toLocaleString("fr-FR") +
+ " FCFA par mois.";
+
+ document.getElementById("paymentPanel")
+ .scrollIntoView({behavior:"smooth"});
+}
+
+function afficherNumero(){
+ const methode =
+ document.getElementById("paymentMethod").value;
+
+ const zone =
+ document.getElementById("numberArea");
+
+ if(methode === "wave"){
+  zone.textContent = "01 05 48 90 19";
+ }
+
+ if(methode === "moov"){
+  zone.textContent = "01 05 48 90 19";
+ }
+
+ if(methode === "orange"){
+  zone.textContent = "07 88 63 87 34";
+ }
+}
+
+function copierNumero(){
+ const numero =
+ document.getElementById("numberArea").textContent;
+
+ if(navigator.clipboard &&
+ navigator.clipboard.writeText){
+  navigator.clipboard.writeText(numero)
+  .then(()=>{
+   document.getElementById("paymentMessage")
+   .textContent = "Numéro copié.";
+  })
+  .catch(()=>{
+   document.getElementById("paymentMessage")
+   .textContent = "Copie impossible. Sélectionne le numéro.";
+  });
+ }else{
+  document.getElementById("paymentMessage")
+  .textContent = "Sélectionne le numéro pour le copier.";
+ }
+}
+
+function envoyerDemande(){
+ const nom =
+ document.getElementById("customerName").value.trim();
+
+ const reference =
+ document.getElementById("transaction").value.trim();
+
+ const methode =
+ document.getElementById("paymentMethod").value;
+
+ const message =
+ document.getElementById("paymentMessage");
+
+ if(!planChoisi){
+  message.textContent =
+  "Choisis d'abord PRO ou PREMIUM.";
+  return;
+ }
+
+ if(!nom || !reference){
+  message.textContent =
+  "Remplis ton nom et la référence de transaction.";
+  return;
+ }
+
+ message.textContent =
+ "Demande préparée pour " + planChoisi +
+ ". Le paiement doit être vérifié par l'administrateur avant activation. " +
+ "Aucune activation automatique n'a été effectuée.";
+
+}
+
+</script>
+
+</body>
+</html>
